@@ -5,3 +5,27 @@
 @media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero{min-height:0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-coord{display:none}}
 @media(max-width:620px){.wrap{width:calc(100% - 32px)}.site-header{align-items:flex-start;flex-direction:column;gap:16px;padding-block:18px}.site-header nav{gap:24px}.hero{grid-template-columns:1fr;padding-block:42px;gap:30px}.hero h1{font-size:clamp(3rem,12vw,5rem)}.hero-art{aspect-ratio:1.4}.hero-index{font-size:8px}.gallery,.about{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.projects{padding-block:35px 45px}.about{padding-block:40px;gap:20px}.filters button{padding:7px 12px}footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Hero emblem: stack the captions so they never overlap. */
+.hero-art {
+  aspect-ratio: 1 / 1.05;
+  min-height: 260px;
+  min-width: 0;
+}
+.hero-art .ring,
+.hero-art .lens {
+  top: 42%;
+}
+.hero-art .hero-index,
+.hero-art .hero-coord {
+  display: block;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: .12em;
+}
+.hero-art .hero-index { bottom: 30px; }
+.hero-art .hero-coord { bottom: 12px; }
